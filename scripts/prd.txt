@@ -1,0 +1,59 @@
+# GymLeaderboardScraper Project Requirements Document
+
+## Overview
+The GymLeaderboardScraper is a web scraping application that collects exercise data from MuscleWiki. The application will navigate to the MuscleWiki directory, select all muscle group checkboxes, and then systematically visit each exercise page to extract detailed information.
+
+## Objectives
+- Create a web scraper using AgentQL and Playwright that collects comprehensive exercise data
+- Handle website navigation, popups, and dynamic content
+- Collect and organize exercise data in a structured CSV format
+- Ensure robustness in handling potential errors during scraping
+
+## Target Website
+- Primary page: https://musclewiki.com/directory
+- Secondary pages: Individual exercise pages (e.g., https://musclewiki.com/barbell/male/biceps/barbell-curl)
+
+## Functional Requirements
+
+### 1. Website Navigation
+- Navigate to the MuscleWiki directory page
+- Select all muscle group checkboxes under the "Muscles" section
+- Handle the dynamically generated list of exercises
+- Open each exercise link in a new tab
+- Close popup dialogs if they appear during navigation
+
+### 2. Data Extraction
+For each exercise, extract:
+- Muscle group (from URL, e.g., "biceps" from "/male/biceps/barbell-curl")
+- Exercise name (e.g., "Barbell Curl")
+- Video demonstration links (autolooping videos)
+- Exercise metadata (Difficulty, Force, Grips, Mechanic)
+- Step-by-step instructions
+
+### 3. Data Storage
+- Save all extracted data to a CSV file
+- Include appropriate headers
+- Ensure proper handling of special characters
+
+### 4. Error Handling
+- Gracefully handle potential errors during scraping
+- Implement appropriate logging
+- Continue scraping despite individual page failures
+
+## Technical Requirements
+- Python 3.8+
+- AgentQL and Playwright for web scraping
+- Environment variables for API keys
+- CSV module for data export
+
+## Future Enhancements (Post-MVP)
+- Implement data visualization
+- Create a searchable database
+- Add filtering capabilities
+- Schedule automatic updates
+
+## Success Criteria
+- All exercises from MuscleWiki successfully scraped
+- Complete dataset with no missing critical fields
+- Properly formatted CSV output file
+- Execution without manual intervention 
