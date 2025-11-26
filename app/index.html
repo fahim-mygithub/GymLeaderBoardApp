@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#000000">
+    <meta name="description" content="Track your workouts with ease">
+    <title>Workout Tracker</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="manifest" href="manifest.json">
+    <link rel="apple-touch-icon" href="icon.png">
+</head>
+<body>
+    <!-- Main App Container -->
+    <div class="app-container">
+        <!-- Header -->
+        <header class="app-header">
+            <h1 class="app-title">Workout Tracker</h1>
+            <button class="install-btn" id="installBtn" style="display: none;">Install App</button>
+        </header>
+
+        <!-- Main Content Area -->
+        <main class="main-content" id="mainContent">
+            <!-- Home Screen (default) -->
+            <div class="screen" id="homeScreen">
+                <div class="welcome-card">
+                    <h2>Welcome to Your Workout Tracker</h2>
+                    <p class="subtitle">Start tracking your fitness journey today</p>
+
+                    <div class="quick-stats">
+                        <div class="stat-card">
+                            <span class="stat-value" id="totalWorkouts">0</span>
+                            <span class="stat-label">Total Workouts</span>
+                        </div>
+                        <div class="stat-card">
+                            <span class="stat-value" id="currentStreak">0</span>
+                            <span class="stat-label">Day Streak</span>
+                        </div>
+                        <div class="stat-card">
+                            <span class="stat-value" id="exercisesAvailable">5342</span>
+                            <span class="stat-label">Exercises</span>
+                        </div>
+                    </div>
+
+                    <button class="primary-btn" onclick="showScreen('workoutScreen')">
+                        Start New Workout
+                    </button>
+                </div>
+
+                <div class="recent-workouts">
+                    <h3>Recent Workouts</h3>
+                    <div id="recentWorkoutsList">
+                        <p class="empty-state">No workouts yet. Start your first workout!</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- My Workout Screen -->
+            <div class="screen hidden" id="workoutScreen">
+                <div class="workout-header">
+                    <h2>Current Workout</h2>
+                    <div class="workout-controls">
+                        <button class="secondary-btn" onclick="showScreen('buildScreen')">Add Exercise</button>
+                        <button class="danger-btn" onclick="cancelWorkout()">Cancel</button>
+                    </div>
+                </div>
+
+                <div id="exerciseList" class="exercise-list">
+                    <p class="empty-state">Add exercises to your workout</p>
+                </div>
+
+                <div class="workout-actions">
+                    <button class="primary-btn full-width" onclick="completeWorkout()">
+                        Complete Workout
+                    </button>
+                </div>
+            </div>
+
+            <!-- Build Workout Screen -->
+            <div class="screen hidden" id="buildScreen">
+                <div class="build-header">
+                    <h2>Add Exercise</h2>
+                    <button class="secondary-btn" onclick="showScreen('workoutScreen')">Back to Workout</button>
+                </div>
+
+                <div class="search-section">
+                    <input type="text"
+                           id="exerciseSearch"
+                           class="search-input"
+                           placeholder="Search exercises..."
+                           oninput="searchExercises()">
+
+                    <div class="filter-chips">
+                        <button class="chip" onclick="filterByMuscle('all')">All</button>
+                        <button class="chip" onclick="filterByMuscle('chest')">Chest</button>
+                        <button class="chip" onclick="filterByMuscle('back')">Back</button>
+                        <button class="chip" onclick="filterByMuscle('shoulders')">Shoulders</button>
+                        <button class="chip" onclick="filterByMuscle('biceps')">Biceps</button>
+                        <button class="chip" onclick="filterByMuscle('triceps')">Triceps</button>
+                        <button class="chip" onclick="filterByMuscle('legs')">Legs</button>
+                    </div>
+                </div>
+
+                <div id="exerciseDirectory" class="directory-list">
+                    <p class="loading">Loading exercises...</p>
+                </div>
+            </div>
+
+            <!-- Directory Screen -->
+            <div class="screen hidden" id="directoryScreen">
+                <h2>Exercise Directory</h2>
+                <div class="search-section">
+                    <input type="text"
+                           id="directorySearch"
+                           class="search-input"
+                           placeholder="Search 5,342 exercises..."
+                           oninput="searchDirectory()">
+                </div>
+                <div id="fullDirectory" class="directory-list">
+                    <p class="loading">Loading directory...</p>
+                </div>
+            </div>
+
+            <!-- Stats Screen -->
+            <div class="screen hidden" id="statsScreen">
+                <h2>Your Statistics</h2>
+                <div class="stats-grid">
+                    <div class="stats-card">
+                        <h3>Total Workouts</h3>
+                        <p class="big-stat" id="statsWorkouts">0</p>
+                    </div>
+                    <div class="stats-card">
+                        <h3>Current Streak</h3>
+                        <p class="big-stat" id="statsStreak">0 days</p>
+                    </div>
+                    <div class="stats-card">
+                        <h3>Total Exercises</h3>
+                        <p class="big-stat" id="statsExercises">0</p>
+                    </div>
+                    <div class="stats-card">
+                        <h3>This Week</h3>
+                        <p class="big-stat" id="statsWeek">0</p>
+                    </div>
+                </div>
+
+                <div class="workout-history">
+                    <h3>Workout History</h3>
+                    <div id="workoutHistory">
+                        <p class="empty-state">No workout history yet</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Settings Screen -->
+            <div class="screen hidden" id="settingsScreen">
+                <h2>Settings</h2>
+                <div class="settings-section">
+                    <h3>General</h3>
+                    <div class="setting-item">
+                        <label for="restTimer">Default Rest Timer (seconds)</label>
+                        <input type="number" id="restTimer" value="90" min="30" max="300" step="15">
+                    </div>
+                    <div class="setting-item">
+                        <label for="theme">Theme</label>
+                        <select id="theme">
+                            <option value="light">Light</option>
+                            <option value="dark">Dark</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="settings-section">
+                    <h3>Data</h3>
+                    <button class="secondary-btn" onclick="exportData()">Export Workout Data</button>
+                    <button class="danger-btn" onclick="clearData()">Clear All Data</button>
+                </div>
+
+                <div class="app-info">
+                    <p>Version 1.0.0</p>
+                    <p>Exercises: 5,342 from MuscleWiki</p>
+                </div>
+            </div>
+        </main>
+
+        <!-- Rest Timer Modal -->
+        <div class="modal hidden" id="restTimerModal">
+            <div class="modal-content">
+                <h2>Rest Timer</h2>
+                <div class="timer-display" id="timerDisplay">01:30</div>
+                <div class="timer-controls">
+                    <button class="secondary-btn" onclick="pauseTimer()">Pause</button>
+                    <button class="danger-btn" onclick="skipRest()">Skip</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Bottom Navigation -->
+        <nav class="bottom-nav">
+            <button class="nav-item active" onclick="showScreen('homeScreen')">
+                <span class="nav-icon">🏠</span>
+                <span class="nav-label">Home</span>
+            </button>
+            <button class="nav-item" onclick="showScreen('workoutScreen')">
+                <span class="nav-icon">💪</span>
+                <span class="nav-label">Workout</span>
+            </button>
+            <button class="nav-item" onclick="showScreen('buildScreen')">
+                <span class="nav-icon">➕</span>
+                <span class="nav-label">Build</span>
+            </button>
+            <button class="nav-item" onclick="showScreen('directoryScreen')">
+                <span class="nav-icon">📚</span>
+                <span class="nav-label">Directory</span>
+            </button>
+            <button class="nav-item" onclick="showScreen('statsScreen')">
+                <span class="nav-icon">📊</span>
+                <span class="nav-label">Stats</span>
+            </button>
+            <button class="nav-item" onclick="showScreen('settingsScreen')">
+                <span class="nav-icon">⚙️</span>
+                <span class="nav-label">Settings</span>
+            </button>
+        </nav>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
